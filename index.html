@@ -361,6 +361,10 @@
     @keyframes scroll-drop { to { top: 110%; } }
     @keyframes fade-in { to { opacity: 1; } }
     @media (max-height: 640px) { .hero__scroll { display: none; } }
+    /* Laptop: chips en scroll-hint weg, de hero ademt meer */
+    @media (min-width: 768px) {
+      .hero__meta, .hero__scroll { display: none; }
+    }
 
     /* ════════════════════ SHARED ════════════════════ */
     section { position: relative; padding: 6rem 1.5rem; }
@@ -393,15 +397,6 @@
       font-size: clamp(1.5rem, 5vw, 2.5rem);
       letter-spacing: -0.02em;
     }
-    .sec-head__spacer { flex: 1; }
-    .sec-head__hint {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.16em;
-      color: hsl(var(--muted));
-      display: none;
-    }
-    @media (min-width: 720px) { .sec-head__hint { display: block; } }
 
     /* ── reveal-on-scroll ── */
     .reveal {
@@ -445,11 +440,6 @@
       opacity: 0;
       transition: opacity 300ms ease;
     }
-    .mix:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 20px 50px -20px hsl(var(--bronze) / 0.5);
-    }
-    .mix:hover::before { opacity: 1; }
     .mix__head {
       display: flex;
       align-items: center;
@@ -482,7 +472,7 @@
       .mix__ext { display: none; }
     }
 
-    /* Featured mix: grote kaart met spotlight die de cursor volgt */
+    /* Featured mix: grote kaart met een vaste zachte gloed rechtsboven */
     .feature {
       position: relative;
       display: grid;
@@ -499,9 +489,8 @@
       position: absolute; inset: 0;
       z-index: -1;
       pointer-events: none;
-      background: radial-gradient(480px circle at var(--mx, 85%) var(--my, 0%),
-                  hsl(var(--gold) / 0.16), transparent 62%);
-      transition: background 120ms linear;
+      background: radial-gradient(480px circle at 85% 0%,
+                  hsl(var(--gold) / 0.12), transparent 62%);
     }
     .feature::after {
       content: "";
@@ -807,7 +796,7 @@
     .wa-fab:hover { transform: translateY(-2px) scale(1.05); filter: brightness(1.08); }
     .wa-fab svg { width: 28px; height: 28px; }
     @media (min-width: 768px) {
-      .wa-fab { right: 1.75rem; bottom: 1.75rem; }
+      .wa-fab { display: none; }
     }
 
     /* ════════════════════ REDUCED MOTION ════════════════════ */
@@ -893,11 +882,9 @@
       <div class="sec-head reveal">
         <span class="sec-head__num">I</span>
         <h2 class="sec-head__title">Sound</h2>
-        <span class="sec-head__spacer"></span>
-        <span class="sec-head__hint">LATEST MIXES / SOUNDCLOUD</span>
       </div>
 
-      <article class="feature reveal" data-spotlight>
+      <article class="feature reveal">
         <div class="feature__info">
           <span class="feature__label">
             <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
@@ -941,8 +928,6 @@
       <div class="sec-head reveal">
         <span class="sec-head__num">II</span>
         <h2 class="sec-head__title">About</h2>
-        <span class="sec-head__spacer"></span>
-        <span class="sec-head__hint">THE DJ</span>
       </div>
 
       <p class="about__lead reveal">A <span data-age>25</span>-year-old DJ from Venlo. Raised among the parties, the fields and the noise.</p>
@@ -975,8 +960,6 @@
       <div class="sec-head reveal">
         <span class="sec-head__num">III</span>
         <h2 class="sec-head__title">Contact</h2>
-        <span class="sec-head__spacer"></span>
-        <span class="sec-head__hint">BOOKINGS</span>
       </div>
 
       <a class="contact__mail reveal" href="mailto:booking@xavaggi.com">booking@xavaggi.com</a>
@@ -1072,17 +1055,6 @@
       }, { rootMargin: '-45% 0px -50% 0px' }).observe(hero);
     })();
 
-    // Spotlight op de featured mix volgt de cursor
-    (function () {
-      if (!window.matchMedia('(hover: hover)').matches) return;
-      document.querySelectorAll('[data-spotlight]').forEach(card => {
-        card.addEventListener('pointermove', (e) => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        });
-      });
-    })();
   </script>
 
   <!-- Leeftijd: jaarlijks automatisch bijgewerkt uit geboortejaar -->
