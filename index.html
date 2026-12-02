@@ -123,7 +123,7 @@
       justify-content: space-between;
       padding: 1.1rem 1.5rem;
       backdrop-filter: blur(12px);
-      background: hsl(var(--bg) / 0.55);
+      background: hsl(var(--bg) / 0.88);
       border-bottom: 1px solid hsl(var(--line) / 0.6);
     }
     .nav__brand {
@@ -203,7 +203,12 @@
       .hero__realname, .hero__title, .hero__sub {
         text-shadow: 0 2px 22px hsl(0 0% 0% / 0.85);
       }
-      .hero .btn--glass, .hero .chip { background: hsl(var(--bg) / 0.6); }
+      .hero .btn--glass { background: hsl(var(--bg) / 0.6); }
+      /* Gezicht zit in de onderste helft van de staande foto: tekst bovenin */
+      .hero {
+        justify-content: flex-start;
+        padding-top: clamp(6.5rem, 14svh, 10rem);
+      }
     }
     @media (min-width: 768px) {
       .hero__photo {
@@ -294,38 +299,11 @@
       flex-wrap: wrap;
       gap: 0.75rem;
     }
-    .hero__meta {
-      margin-top: 2.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.14em;
-    }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.4rem 0.8rem;
-      border: 1px solid hsl(var(--line));
-      border-radius: 999px;
-      color: hsl(var(--muted));
-      background: hsl(var(--card) / 0.55);
-      backdrop-filter: blur(6px);
-    }
-    .chip__dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: hsl(var(--gold));
-      box-shadow: 0 0 10px hsl(var(--gold) / 0.8);
-    }
-    .hero__actions, .hero__meta {
+    .hero__actions {
       opacity: 0;
       animation: hero-in 950ms cubic-bezier(.2,.7,.2,1) forwards;
     }
     .hero__actions { animation-delay: 0.62s; }
-    .hero__meta    { animation-delay: 0.76s; }
 
     /* Scroll-hint onderaan de hero */
     .hero__scroll {
@@ -361,9 +339,18 @@
     @keyframes scroll-drop { to { top: 110%; } }
     @keyframes fade-in { to { opacity: 1; } }
     @media (max-height: 640px) { .hero__scroll { display: none; } }
-    /* Laptop: chips en scroll-hint weg, de hero ademt meer */
+    /* Laptop: scroll-hint weg, de hero ademt meer.
+       Hoogte volgt de breedte zodat de banner de verhouding van de foto
+       houdt; anders blaast een hoog venster de foto op achter de tekst. */
     @media (min-width: 768px) {
-      .hero__meta, .hero__scroll { display: none; }
+      .hero__scroll { display: none; }
+      .hero {
+        min-height: clamp(560px, 58vw, 100svh);
+        padding-top: 7rem;
+        padding-bottom: 4rem;
+      }
+      .hero__title { font-size: clamp(2.75rem, 6vw, 5.5rem); }
+      .hero__sub { max-width: 36ch; }
     }
 
     /* ════════════════════ SHARED ════════════════════ */
@@ -806,7 +793,7 @@
       .eq i { transform: scaleY(0.6); }
       .hero__scroll { animation: none; opacity: 1; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .hero__realname, .hero__title, .hero__sub, .hero__actions, .hero__meta {
+      .hero__realname, .hero__title, .hero__sub, .hero__actions {
         animation: none;
         opacity: 1;
         transform: none;
@@ -862,10 +849,6 @@
       <div class="hero__actions">
         <a class="btn btn--cta" href="#sound"><span class="arr">▶</span> LISTEN</a>
         <a class="btn btn--glass" href="#contact"><span class="arr">→</span> BOOK A SET</a>
-      </div>
-      <div class="hero__meta">
-        <span class="chip"><span class="chip__dot"></span>VENLO, NL</span>
-        <span class="chip">TRANCE / HOUSE / TECHNO / PHONK</span>
       </div>
     </div>
     <a class="hero__scroll" href="#sound" aria-label="Scroll to Sound">
@@ -956,7 +939,6 @@
   <section id="contact">
     <div class="contact__mark" aria-hidden="true"></div>
     <div class="wrap">
-      <svg class="flourish" viewBox="0 0 240 24" aria-hidden="true"><use href="#flourish"/></svg>
       <div class="sec-head reveal">
         <span class="sec-head__num">III</span>
         <h2 class="sec-head__title">Contact</h2>
