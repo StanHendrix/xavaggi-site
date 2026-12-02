@@ -6,7 +6,9 @@ node_modules/
 .claude/
 index-neon.html
 
-# alleen de daadwerkelijk gebruikte hero-afbeeldingen publiceren
+# alleen de daadwerkelijk gebruikte afbeeldingen publiceren
 assets/*
-!assets/hero-desktop.png
-!assets/hero-mobile.png
+!assets/hero-desktop.webp
+!assets/hero-mobile.webp
+!assets/monogram.webp
+!assets/og-image.jpg

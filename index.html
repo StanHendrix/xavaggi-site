@@ -10,14 +10,18 @@
   <meta property="og:description" content="DJ from Venlo, in the south of the Netherlands. Trance, house, techno & phonk. Mixes, bookings and contact.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://xavaggi.com/">
-  <meta property="og:image" content="https://xavaggi.com/assets/hero-desktop.png">
+  <meta property="og:image" content="https://xavaggi.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <title>Xavaggi</title>
   <meta name="description" content="XAVAGGI, DJ from the south of the Netherlands. Trance, house, techno & phonk. Mixes, bookings and contact.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/hero-mobile.webp" media="(max-width: 767px)">
+  <link rel="preload" as="image" href="assets/hero-desktop.webp" media="(min-width: 768px)">
 
   <style>
     /* ════════════════════════════════════════════════════════════
@@ -38,7 +42,7 @@
       --magenta:   322 88% 58%;   /* hot magenta   */
 
       --font-display: 'Space Grotesk', system-ui, sans-serif;
-      --font-body:    'Inter', system-ui, sans-serif;
+      --font-body:    'Space Grotesk', system-ui, sans-serif;
       --font-mono:    'JetBrains Mono', ui-monospace, monospace;
       --font-serif:   'Fraunces', Georgia, serif;
     }
@@ -52,14 +56,38 @@
       background: hsl(var(--bg));
       color: hsl(var(--fg));
       font-family: var(--font-body);
-      font-weight: 300;
-      line-height: 1.6;
+      font-weight: 400;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
     a { color: inherit; text-decoration: none; }
+    p { text-wrap: pretty; }
     ::selection { background: hsl(var(--magenta)); color: #fff; }
+
+    /* Toetsenbord-focus: zichtbaar, maar alleen bij keyboard-navigatie */
+    :focus-visible {
+      outline: 2px solid hsl(var(--magenta));
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 0.75rem; left: 0.75rem;
+      z-index: 300;
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      background: hsl(var(--magenta));
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      transform: translateY(-200%);
+      transition: transform 200ms ease;
+    }
+    .skip-link:focus { transform: none; }
 
     /* ── Aurora mesh background (whole page) ── */
     .aurora {
@@ -129,17 +157,36 @@
       transition: opacity 200ms ease;
     }
     .nav__brand:hover { opacity: 0.8; }
+    @media (max-width: 380px) { .nav__brand { font-size: 1.9rem; } }
     .nav__links {
-      display: none;
-      gap: 2rem;
+      display: flex;
+      gap: 1.1rem;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.18em;
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
       color: hsl(var(--muted));
     }
-    .nav__links a { transition: color 200ms ease; }
-    .nav__links a:hover { color: hsl(var(--fg)); }
-    @media (min-width: 720px) { .nav__links { display: flex; } }
+    .nav__links a {
+      position: relative;
+      padding: 0.35rem 0;
+      transition: color 200ms ease;
+    }
+    .nav__links a::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, hsl(var(--violet)), hsl(var(--magenta)));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 300ms cubic-bezier(.2,.7,.2,1);
+    }
+    .nav__links a:hover,
+    .nav__links a.is-active { color: hsl(var(--fg)); }
+    .nav__links a.is-active::after { transform: scaleX(1); }
+    @media (min-width: 720px) {
+      .nav__links { gap: 2rem; font-size: 0.68rem; letter-spacing: 0.18em; }
+    }
 
     /* ════════════════════ HERO ════════════════════ */
     .hero {
@@ -155,7 +202,7 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background-image: url('assets/hero-mobile.png');
+      background-image: url('assets/hero-mobile.webp');
       background-size: cover;
       background-position: center 20%;
       background-repeat: no-repeat;
@@ -167,7 +214,7 @@
     /* Desktop: brede banner-foto — gezicht rechts, links donker uitgefade voor tekst */
     @media (min-width: 768px) {
       .hero__photo {
-        background-image: url('assets/hero-desktop.png');
+        background-image: url('assets/hero-desktop.webp');
         background-position: right center;
         opacity: 0.62;
         -webkit-mask-image:
@@ -245,22 +292,79 @@
       from { opacity: 0; transform: translateY(22px); filter: blur(9px); }
       to   { opacity: 1; transform: none; filter: blur(0); }
     }
-    .hero__meta {
-      margin-top: 2.5rem;
+    .hero__actions {
+      margin-top: 2.25rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
+      gap: 0.75rem;
+    }
+    .hero__meta {
+      margin-top: 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       letter-spacing: 0.14em;
     }
     .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       padding: 0.4rem 0.8rem;
       border: 1px solid hsl(var(--line));
       border-radius: 999px;
       color: hsl(var(--muted));
-      background: hsl(var(--card) / 0.5);
+      background: hsl(var(--card) / 0.55);
+      backdrop-filter: blur(6px);
     }
+    .chip__dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: hsl(var(--magenta));
+      box-shadow: 0 0 10px hsl(var(--magenta) / 0.8);
+    }
+    .hero__actions, .hero__meta {
+      opacity: 0;
+      animation: hero-in 950ms cubic-bezier(.2,.7,.2,1) forwards;
+    }
+    .hero__actions { animation-delay: 0.62s; }
+    .hero__meta    { animation-delay: 0.76s; }
+
+    /* Scroll-hint onderaan de hero */
+    .hero__scroll {
+      position: absolute;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      color: hsl(var(--muted));
+      opacity: 0;
+      animation: fade-in 1s ease 1.2s forwards;
+    }
+    .hero__scroll-line {
+      position: relative;
+      width: 1px; height: 38px;
+      background: hsl(var(--line));
+      overflow: hidden;
+    }
+    .hero__scroll-line::after {
+      content: "";
+      position: absolute;
+      left: 0; top: -40%;
+      width: 1px; height: 40%;
+      background: linear-gradient(to bottom, transparent, hsl(var(--magenta)));
+      animation: scroll-drop 2.2s cubic-bezier(.6,0,.4,1) infinite;
+    }
+    @keyframes scroll-drop { to { top: 110%; } }
+    @keyframes fade-in { to { opacity: 1; } }
+    @media (max-height: 640px) { .hero__scroll { display: none; } }
 
     /* ════════════════════ SHARED ════════════════════ */
     section { position: relative; padding: 6rem 1.5rem; }
@@ -313,7 +417,6 @@
     .reveal.in { opacity: 1; transform: none; }
 
     /* ════════════════════ 01 / SOUND ════════════════════ */
-    .mixes { display: grid; gap: 1.5rem; }
     .mix {
       position: relative;
       border: 1px solid hsl(var(--line));
@@ -368,10 +471,141 @@
       transition: color 200ms ease;
     }
     .mix__ext:hover { color: hsl(var(--magenta)); }
-    .mix__fulllink { justify-self: start; margin-top: 0.25rem; }
     @media (max-width: 600px) {
       .mix__ext { display: none; }
     }
+
+    /* Featured mix: grote kaart met spotlight die de cursor volgt */
+    .feature {
+      position: relative;
+      display: grid;
+      gap: 1.75rem;
+      padding: 1.5rem;
+      border-radius: 20px;
+      border: 1px solid hsl(var(--line));
+      background: linear-gradient(160deg, hsl(var(--card) / 0.92), hsl(var(--bg) / 0.6));
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .feature::before {
+      content: "";
+      position: absolute; inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(480px circle at var(--mx, 85%) var(--my, 0%),
+                  hsl(var(--magenta) / 0.16), transparent 62%);
+      transition: background 120ms linear;
+    }
+    .feature::after {
+      content: "";
+      position: absolute; inset: 0;
+      pointer-events: none;
+      border-radius: 20px;
+      padding: 1px;
+      background: linear-gradient(130deg, hsl(var(--violet) / 0.7), transparent 40%, transparent 60%, hsl(var(--magenta) / 0.7));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    @media (min-width: 860px) {
+      .feature {
+        grid-template-columns: 1fr 1.1fr;
+        align-items: center;
+        gap: 3rem;
+        padding: 2.5rem;
+      }
+    }
+    .feature__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      color: hsl(var(--magenta));
+    }
+    .feature__series {
+      margin-top: 1.75rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.05rem;
+      color: hsl(var(--fg) / 0.6);
+    }
+    .feature__title {
+      margin-top: 0.25rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.5rem, 7vw, 4.25rem);
+      line-height: 0.95;
+      letter-spacing: -0.035em;
+    }
+    .feature__vol {
+      display: inline-block;
+      margin-top: 0.9rem;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid hsl(var(--magenta) / 0.45);
+      border-radius: 6px;
+      color: hsl(var(--fg) / 0.9);
+    }
+    .feature__desc {
+      margin: 1.25rem 0 2rem;
+      max-width: 36ch;
+      color: hsl(var(--fg) / 0.72);
+    }
+    .feature__player iframe {
+      display: block;
+      width: 100%;
+      height: 300px;
+      border: 0;
+      border-radius: 12px;
+      box-shadow: 0 30px 60px -30px hsl(var(--violet) / 0.7);
+    }
+    @media (min-width: 860px) { .feature__player iframe { height: 360px; } }
+
+    /* Equalizer-balkjes */
+    .eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .eq i {
+      display: block;
+      width: 2px;
+      height: 100%;
+      border-radius: 1px;
+      background: currentColor;
+      transform-origin: bottom;
+      animation: eq 1.1s ease-in-out infinite;
+    }
+    .eq i:nth-child(2) { animation-duration: 0.8s; animation-delay: -0.3s; }
+    .eq i:nth-child(3) { animation-duration: 1.3s; animation-delay: -0.6s; }
+    .eq i:nth-child(4) { animation-duration: 0.9s; animation-delay: -0.2s; }
+    .eq i:nth-child(5) { animation-duration: 1.2s; animation-delay: -0.8s; }
+    @keyframes eq {
+      0%, 100% { transform: scaleY(0.25); }
+      50%      { transform: scaleY(1); }
+    }
+
+    .archive {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .archive__all {
+      justify-self: start;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: hsl(var(--muted));
+      padding: 0.5rem 0;
+      transition: color 200ms ease;
+    }
+    .archive__all:hover { color: hsl(var(--magenta)); }
 
     /* ════════════════════ 02 / ABOUT ════════════════════ */
     .about__lead {
@@ -409,6 +643,27 @@
     }
 
     /* ════════════════════ 03 / CONTACT ════════════════════ */
+    #contact { overflow: hidden; padding-bottom: 8rem; }
+    .contact__mark {
+      position: absolute;
+      z-index: -1;
+      right: -18%;
+      top: 50%;
+      width: min(92vw, 620px);
+      aspect-ratio: 1;
+      transform: translateY(-45%);
+      background: url('assets/monogram.webp') center / contain no-repeat;
+      opacity: 0.11;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 35%, transparent 72%);
+      mask-image: radial-gradient(circle at 50% 50%, #000 35%, transparent 72%);
+      animation: mark-breathe 9s ease-in-out infinite alternate;
+    }
+    @keyframes mark-breathe {
+      from { opacity: 0.08; transform: translateY(-45%) scale(1); }
+      to   { opacity: 0.15; transform: translateY(-45%) scale(1.04); }
+    }
+    @media (min-width: 860px) { .contact__mark { right: -4%; } }
     .contact__mail {
       font-family: var(--font-display);
       font-weight: 600;
@@ -440,8 +695,10 @@
       border: 1px solid hsl(var(--line));
       border-radius: 999px;
       color: hsl(var(--fg));
-      transition: border-color 250ms ease, background 250ms ease, color 250ms ease;
+      transition: border-color 250ms ease, background 250ms ease, color 250ms ease,
+                  transform 160ms ease, box-shadow 250ms ease, filter 250ms ease;
     }
+    .btn:active { transform: scale(0.97); }
     .btn:hover {
       border-color: hsl(var(--magenta) / 0.8);
       background: hsl(var(--magenta) / 0.1);
@@ -461,8 +718,15 @@
       color: #fff;
       border-color: transparent;
       filter: brightness(1.08);
+      box-shadow: 0 12px 34px -12px hsl(var(--magenta) / 0.75);
     }
     .btn--cta .arr { color: #fff; }
+
+    .btn--glass {
+      background: hsl(var(--fg) / 0.04);
+      border-color: hsl(var(--fg) / 0.16);
+      backdrop-filter: blur(8px);
+    }
 
     /* ════════════════════ FOOTER ════════════════════ */
     .footer {
@@ -470,15 +734,34 @@
       font-size: 0.64rem;
       letter-spacing: 0.1em;
       color: hsl(var(--muted));
-      padding: 2.5rem 1.5rem;
+      padding: 2.5rem 1.5rem calc(env(safe-area-inset-bottom, 0px) + 6rem);
       border-top: 1px solid hsl(var(--line));
+    }
+    .footer__inner {
+      max-width: 1040px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 1.25rem;
     }
     @media (min-width: 720px) {
-      .footer { flex-direction: row; justify-content: space-between; }
+      .footer { padding-bottom: 2.5rem; }
+      .footer__inner { flex-direction: row; align-items: center; justify-content: space-between; }
     }
+    .footer__brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.9rem;
+    }
+    .footer__word {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 1.7rem;
+      line-height: 1;
+      letter-spacing: 0;
+      color: hsl(var(--fg));
+    }
+    .footer__top { transition: color 200ms ease; }
+    .footer__top:hover { color: hsl(var(--fg)); }
     .footer__credit .name { color: hsl(var(--magenta)); }
 
     /* ════════════════════ STICKY WHATSAPP ════════════════════ */
@@ -506,9 +789,11 @@
     /* ════════════════════ REDUCED MOTION ════════════════════ */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .aurora { animation: none; }
+      .aurora, .contact__mark, .eq i, .hero__scroll-line::after { animation: none; }
+      .eq i { transform: scaleY(0.6); }
+      .hero__scroll { animation: none; opacity: 1; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .hero__realname, .hero__title, .hero__sub {
+      .hero__realname, .hero__title, .hero__sub, .hero__actions, .hero__meta {
         animation: none;
         opacity: 1;
         transform: none;
@@ -523,6 +808,7 @@
   <div class="aurora" aria-hidden="true"></div>
   <div class="grid-overlay" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#sound">SKIP TO CONTENT</a>
 
   <!-- ════════ NAV ════════ -->
   <nav class="nav">
@@ -544,9 +830,22 @@
         Sets that move through trance, house, techno and phonk. Hard when it needs
         to be, melodic when it can be.
       </p>
+      <div class="hero__actions">
+        <a class="btn btn--cta" href="#sound"><span class="arr">▶</span> LISTEN</a>
+        <a class="btn btn--glass" href="#contact"><span class="arr">→</span> BOOK A SET</a>
+      </div>
+      <div class="hero__meta">
+        <span class="chip"><span class="chip__dot"></span>VENLO, NL</span>
+        <span class="chip">TRANCE / HOUSE / TECHNO / PHONK</span>
+      </div>
     </div>
+    <a class="hero__scroll" href="#sound" aria-label="Scroll to Sound">
+      <span>SCROLL</span>
+      <span class="hero__scroll-line"></span>
+    </a>
   </header>
 
+  <main>
   <!-- ════════ 01 / SOUND ════════ -->
   <section id="sound">
     <div class="wrap">
@@ -557,19 +856,39 @@
         <span class="sec-head__hint">LATEST MIXES / SOUNDCLOUD</span>
       </div>
 
-      <div class="mixes">
+      <article class="feature reveal" data-spotlight>
+        <div class="feature__info">
+          <span class="feature__label">
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            LATEST MIX
+          </span>
+          <p class="feature__series">The mix series</p>
+          <h3 class="feature__title">Chiaroscuro</h3>
+          <span class="feature__vol">VOL. III</span>
+          <p class="feature__desc">
+            Named after the play of light and shade. Hard and driving, then melodic,
+            then hard again. The way a good night actually goes.
+          </p>
+          <a class="btn btn--cta" href="https://soundcloud.com/xejlpaulus/chiaroscuro-vol-iii" target="_blank" rel="noopener"><span class="arr">▶</span> PLAY ON SOUNDCLOUD</a>
+        </div>
+        <div class="feature__player">
+          <iframe title="Chiaroscuro Vol. III on SoundCloud" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" loading="lazy"
+            src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2360619692&visual=true&color=%23d61f8f&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
+        </div>
+      </article>
+
+      <div class="archive">
         <div class="mix reveal">
           <div class="mix__head">
-            <span class="mix__idx">◆</span>
-            <span class="mix__title">Latest mixes</span>
+            <span class="mix__idx">VOL. II</span>
+            <span class="mix__title">Bas birthday set</span>
             <span class="mix__spacer"></span>
-            <a class="mix__ext" href="https://soundcloud.com/xejlpaulus" target="_blank" rel="noopener">OPEN IN SOUNDCLOUD ↗</a>
+            <a class="mix__ext" href="https://soundcloud.com/xejlpaulus/bas-birthday-set" target="_blank" rel="noopener">OPEN IN SOUNDCLOUD ↗</a>
           </div>
-          <iframe height="166" scrolling="no" frameborder="no" allow="autoplay" loading="lazy"
-            src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/users/610053429&color=%23d61f8f&inverse=true&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
+          <iframe title="Chiaroscuro Vol. II on SoundCloud" height="180" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" loading="lazy"
+            src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2309036747&visual=true&color=%23d61f8f&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
         </div>
-
-        <a class="mix__fulllink btn btn--cta reveal" href="https://soundcloud.com/xejlpaulus" target="_blank" rel="noopener"><span class="arr">▶</span> PLAY ON SOUNDCLOUD</a>
+        <a class="archive__all reveal" href="https://soundcloud.com/xejlpaulus" target="_blank" rel="noopener">ALL MIXES ON SOUNDCLOUD ↗</a>
       </div>
     </div>
   </section>
@@ -608,6 +927,7 @@
 
   <!-- ════════ 03 / CONTACT ════════ -->
   <section id="contact">
+    <div class="contact__mark" aria-hidden="true"></div>
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-head__num">III</span>
@@ -646,9 +966,14 @@
   </section>
 
   <!-- ════════ FOOTER ════════ -->
+  </main>
+
   <footer class="footer">
-    <span>XAVAGGI © 2026</span>
-    <span class="footer__credit">MADE BY <span class="name">STAN</span></span>
+    <div class="footer__inner">
+      <span class="footer__brand"><span class="footer__word">Xavaggi</span> © <span data-year>2026</span></span>
+      <a class="footer__top" href="#top">BACK TO TOP ↑</a>
+      <span class="footer__credit">MADE BY <span class="name">STAN</span></span>
+    </div>
   </footer>
 
   <!-- Sticky WhatsApp -->
@@ -681,6 +1006,40 @@
       }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
       els.forEach(el => io.observe(el));
     })();
+
+    // Actieve sectie onderstrepen in de nav
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+      const links = document.querySelectorAll('.nav__links a');
+      const byId = {};
+      links.forEach(a => { byId[a.getAttribute('href').slice(1)] = a; });
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          links.forEach(a => a.classList.remove('is-active'));
+          const a = byId[e.target.id];
+          if (a) a.classList.add('is-active');
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+      // Terug in de hero: niets actief
+      const hero = document.getElementById('top');
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) links.forEach(a => a.classList.remove('is-active'));
+      }, { rootMargin: '-45% 0px -50% 0px' }).observe(hero);
+    })();
+
+    // Spotlight op de featured mix volgt de cursor
+    (function () {
+      if (!window.matchMedia('(hover: hover)').matches) return;
+      document.querySelectorAll('[data-spotlight]').forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+    })();
   </script>
 
   <!-- Leeftijd: jaarlijks automatisch bijgewerkt uit geboortejaar -->
@@ -689,6 +1048,7 @@
       const BIRTH_YEAR = 2001; // 25 in 2026, telt elk jaar vanzelf mee
       const age = new Date().getFullYear() - BIRTH_YEAR;
       document.querySelectorAll('[data-age]').forEach(el => { el.textContent = String(age); });
+      document.querySelectorAll('[data-year]').forEach(el => { el.textContent = String(new Date().getFullYear()); });
     })();
   </script>
 </body>
