@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0710">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cg%20stroke='%23e2569f'%20stroke-width='5'%20stroke-linecap='round'%3E%3Cline%20x1='10'%20y1='8'%20x2='22'%20y2='24'/%3E%3Cline%20x1='24'%20y1='8'%20x2='8'%20y2='24'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b0906">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cg%20stroke='%23d4ae68'%20stroke-width='5'%20stroke-linecap='round'%3E%3Cline%20x1='10'%20y1='8'%20x2='22'%20y2='24'/%3E%3Cline%20x1='24'%20y1='8'%20x2='8'%20y2='24'/%3E%3C/g%3E%3C/svg%3E">
 
   <meta property="og:title" content="XAVAGGI">
   <meta property="og:description" content="DJ from Venlo, in the south of the Netherlands. Trance, house, techno & phonk. Mixes, bookings and contact.">
@@ -19,13 +19,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/hero-mobile.webp" media="(max-width: 767px)">
   <link rel="preload" as="image" href="assets/hero-desktop.webp" media="(min-width: 768px)">
 
   <style>
     /* ════════════════════════════════════════════════════════════
-       XAVAGGI v2. Dark / techy / neon. Violet + magenta.
+       XAVAGGI v3. Chiaroscuro: ink black, ivory, gold.
+       One light source. Everything else lives in the shadow.
        Inspired by the portfolio DNA, its own DJ identity.
        Mobile-first, single file, no build tools.
        ════════════════════════════════════════════════════════════ */
@@ -33,15 +34,16 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        271 30% 5%;    /* deep violet-black */
-      --fg:        270 12% 92%;
-      --muted:     270 8% 60%;
-      --card:      271 24% 8%;
-      --line:      271 18% 16%;
-      --violet:    268 84% 62%;   /* #8b5cf6-ish */
-      --magenta:   322 88% 58%;   /* hot magenta   */
+      --bg:        32 14% 4%;     /* warm ink black   */
+      --fg:        40 30% 90%;    /* ivory            */
+      --muted:     36 9% 56%;
+      --card:      32 12% 7%;
+      --line:      36 12% 15%;
+      --bronze:    30 46% 40%;    /* deep bronze      */
+      --gold:      41 60% 62%;    /* candle-lit gold  */
+      --ink:       32 18% 7%;     /* text on gold     */
 
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-display: 'Fraunces', Georgia, serif;
       --font-body:    'Space Grotesk', system-ui, sans-serif;
       --font-mono:    'JetBrains Mono', ui-monospace, monospace;
       --font-serif:   'Fraunces', Georgia, serif;
@@ -64,11 +66,11 @@
 
     a { color: inherit; text-decoration: none; }
     p { text-wrap: pretty; }
-    ::selection { background: hsl(var(--magenta)); color: #fff; }
+    ::selection { background: hsl(var(--gold)); color: hsl(var(--ink)); }
 
     /* Toetsenbord-focus: zichtbaar, maar alleen bij keyboard-navigatie */
     :focus-visible {
-      outline: 2px solid hsl(var(--magenta));
+      outline: 2px solid hsl(var(--gold));
       outline-offset: 3px;
       border-radius: 6px;
     }
@@ -79,8 +81,8 @@
       z-index: 300;
       padding: 0.6rem 1rem;
       border-radius: 999px;
-      background: hsl(var(--magenta));
-      color: #fff;
+      background: hsl(var(--gold));
+      color: hsl(var(--ink));
       font-family: var(--font-mono);
       font-size: 0.7rem;
       letter-spacing: 0.12em;
@@ -89,38 +91,15 @@
     }
     .skip-link:focus { transform: none; }
 
-    /* ── Aurora mesh background (whole page) ── */
-    .aurora {
+    /* ── Ambient: één warme lichtbron linksboven + vignet ── */
+    .ambient {
       position: fixed;
-      inset: -20%;
+      inset: 0;
       z-index: -2;
       pointer-events: none;
       background:
-        radial-gradient(38% 44% at 18% 22%, hsl(var(--violet) / 0.30), transparent 70%),
-        radial-gradient(34% 40% at 82% 30%, hsl(var(--magenta) / 0.22), transparent 70%),
-        radial-gradient(46% 50% at 65% 88%, hsl(var(--violet) / 0.18), transparent 72%);
-      filter: blur(20px);
-      animation: drift 26s ease-in-out infinite alternate;
-    }
-    @keyframes drift {
-      0%   { transform: translate3d(0,0,0) scale(1);      }
-      50%  { transform: translate3d(2%, -2%, 0) scale(1.08); }
-      100% { transform: translate3d(-2%, 2%, 0) scale(1.04); }
-    }
-
-    /* ── Fine grid overlay ── */
-    .grid-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      opacity: 0.4;
-      background-image:
-        linear-gradient(hsl(var(--fg) / 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, hsl(var(--fg) / 0.035) 1px, transparent 1px);
-      background-size: 64px 64px;
-      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 100%);
-      mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 100%);
+        radial-gradient(55% 45% at 12% -5%, hsl(var(--gold) / 0.07), transparent 70%),
+        radial-gradient(120% 90% at 50% 45%, transparent 55%, hsl(0 0% 0% / 0.6) 100%);
     }
 
     /* ── Grain ── */
@@ -129,7 +108,7 @@
       inset: 0;
       z-index: 9998;
       pointer-events: none;
-      opacity: 0.05;
+      opacity: 0.075;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
       background-size: 200px 200px;
     }
@@ -176,7 +155,7 @@
       position: absolute;
       left: 0; right: 0; bottom: 0;
       height: 1px;
-      background: linear-gradient(90deg, hsl(var(--violet)), hsl(var(--magenta)));
+      background: linear-gradient(90deg, hsl(var(--bronze)), hsl(var(--gold)));
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 300ms cubic-bezier(.2,.7,.2,1);
@@ -198,34 +177,50 @@
       padding: 8rem 1.5rem 4rem;
       overflow: hidden;
     }
-    .hero__photo {
+    /* Hero-foto: stilstaand, warm gegradeerd, randen lopen weg in het zwart */
+    .hero__stage {
       position: absolute;
       inset: 0;
       z-index: -1;
-      background-image: url('assets/hero-mobile.webp');
-      background-size: cover;
-      background-position: center 20%;
-      background-repeat: no-repeat;
-      opacity: 0.28;
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
-      mix-blend-mode: luminosity;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
     }
-    /* Desktop: brede banner-foto — gezicht rechts, links donker uitgefade voor tekst */
+    .hero__photo {
+      position: absolute;
+      inset: 0;
+      background: url('assets/hero-mobile.webp') center 20% / cover no-repeat;
+      filter: grayscale(0.5) sepia(0.45) saturate(1.15) brightness(0.72) contrast(1.15);
+    }
+    /* Leesbaarheid op mobiel: tekst en gezicht overlappen daar deels */
+    .hero__stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, hsl(var(--bg) / 0.55) 0%, transparent 40%);
+    }
+    @media (max-width: 767px) {
+      .hero__realname, .hero__title, .hero__sub {
+        text-shadow: 0 2px 22px hsl(0 0% 0% / 0.85);
+      }
+      .hero .btn--glass, .hero .chip { background: hsl(var(--bg) / 0.6); }
+    }
     @media (min-width: 768px) {
       .hero__photo {
         background-image: url('assets/hero-desktop.webp');
         background-position: right center;
-        opacity: 0.62;
+      }
+      .hero__stage {
         -webkit-mask-image:
-          linear-gradient(to right, transparent 0%, #000 42%),
-          linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+          linear-gradient(to right, transparent 0%, #000 40%),
+          linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
         -webkit-mask-composite: source-in;
         mask-image:
-          linear-gradient(to right, transparent 0%, #000 42%),
-          linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+          linear-gradient(to right, transparent 0%, #000 40%),
+          linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
         mask-composite: intersect;
       }
+      .hero__stage::after { display: none; }
     }
 
     .hero__realname {
@@ -240,7 +235,8 @@
     }
     .hero__title {
       font-family: var(--font-display);
-      font-weight: 700;
+      font-weight: 600;
+      font-variation-settings: "opsz" 144;
       font-size: clamp(2.5rem, 9vw, 5.5rem);
       line-height: 1.03;
       letter-spacing: -0.02em;
@@ -250,23 +246,23 @@
     .hero__title em {
       font-family: var(--font-serif);
       font-style: italic;
-      font-weight: 500;
-      font-size: 1.05em;
-      letter-spacing: 0;
+      font-weight: 400;
+      font-size: 1em;
+      letter-spacing: -0.01em;
     }
     .hero__title .grad {
       background: linear-gradient(100deg,
-        hsl(var(--violet)) 0%,
-        hsl(var(--magenta)) 30%,
-        #ffffff 50%,
-        hsl(var(--magenta)) 70%,
-        hsl(var(--violet)) 100%);
+        hsl(var(--bronze)) 0%,
+        hsl(var(--gold)) 30%,
+        hsl(40 80% 88%) 50%,
+        hsl(var(--gold)) 70%,
+        hsl(var(--bronze)) 100%);
       background-size: 220% auto;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       color: transparent;
-      animation: grad-shimmer 6s linear infinite;
+      animation: grad-shimmer 9s linear infinite;
     }
     @keyframes grad-shimmer {
       to { background-position: -220% center; }
@@ -321,8 +317,8 @@
     .chip__dot {
       width: 6px; height: 6px;
       border-radius: 50%;
-      background: hsl(var(--magenta));
-      box-shadow: 0 0 10px hsl(var(--magenta) / 0.8);
+      background: hsl(var(--gold));
+      box-shadow: 0 0 10px hsl(var(--gold) / 0.8);
     }
     .hero__actions, .hero__meta {
       opacity: 0;
@@ -359,7 +355,7 @@
       position: absolute;
       left: 0; top: -40%;
       width: 1px; height: 40%;
-      background: linear-gradient(to bottom, transparent, hsl(var(--magenta)));
+      background: linear-gradient(to bottom, transparent, hsl(var(--gold)));
       animation: scroll-drop 2.2s cubic-bezier(.6,0,.4,1) infinite;
     }
     @keyframes scroll-drop { to { top: 110%; } }
@@ -385,7 +381,7 @@
       font-size: 1.85rem;
       line-height: 1;
       letter-spacing: 0;
-      background: linear-gradient(120deg, hsl(var(--violet)), hsl(var(--magenta)));
+      background: linear-gradient(120deg, hsl(var(--bronze)), hsl(var(--gold)));
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -432,7 +428,7 @@
       pointer-events: none;
       border-radius: 14px;
       padding: 1px;
-      background: linear-gradient(120deg, hsl(var(--violet) / 0.5), hsl(var(--magenta) / 0.5));
+      background: linear-gradient(120deg, hsl(var(--bronze) / 0.5), hsl(var(--gold) / 0.5));
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor; mask-composite: exclude;
       opacity: 0;
@@ -440,7 +436,7 @@
     }
     .mix:hover {
       transform: translateY(-3px);
-      box-shadow: 0 20px 50px -20px hsl(var(--violet) / 0.5);
+      box-shadow: 0 20px 50px -20px hsl(var(--bronze) / 0.5);
     }
     .mix:hover::before { opacity: 1; }
     .mix__head {
@@ -453,7 +449,7 @@
       font-family: var(--font-mono);
       font-size: 0.68rem;
       letter-spacing: 0.14em;
-      color: hsl(var(--magenta));
+      color: hsl(var(--gold));
     }
     .mix__title {
       font-family: var(--font-display);
@@ -470,7 +466,7 @@
       color: hsl(var(--muted));
       transition: color 200ms ease;
     }
-    .mix__ext:hover { color: hsl(var(--magenta)); }
+    .mix__ext:hover { color: hsl(var(--gold)); }
     @media (max-width: 600px) {
       .mix__ext { display: none; }
     }
@@ -493,7 +489,7 @@
       z-index: -1;
       pointer-events: none;
       background: radial-gradient(480px circle at var(--mx, 85%) var(--my, 0%),
-                  hsl(var(--magenta) / 0.16), transparent 62%);
+                  hsl(var(--gold) / 0.16), transparent 62%);
       transition: background 120ms linear;
     }
     .feature::after {
@@ -502,7 +498,7 @@
       pointer-events: none;
       border-radius: 20px;
       padding: 1px;
-      background: linear-gradient(130deg, hsl(var(--violet) / 0.7), transparent 40%, transparent 60%, hsl(var(--magenta) / 0.7));
+      background: linear-gradient(130deg, hsl(var(--bronze) / 0.7), transparent 40%, transparent 60%, hsl(var(--gold) / 0.7));
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor; mask-composite: exclude;
     }
@@ -521,7 +517,7 @@
       font-family: var(--font-mono);
       font-size: 0.64rem;
       letter-spacing: 0.18em;
-      color: hsl(var(--magenta));
+      color: hsl(var(--gold));
     }
     .feature__series {
       margin-top: 1.75rem;
@@ -547,7 +543,7 @@
       font-size: 0.72rem;
       letter-spacing: 0.22em;
       padding: 0.3rem 0.6rem;
-      border: 1px solid hsl(var(--magenta) / 0.45);
+      border: 1px solid hsl(var(--gold) / 0.45);
       border-radius: 6px;
       color: hsl(var(--fg) / 0.9);
     }
@@ -562,7 +558,7 @@
       height: 300px;
       border: 0;
       border-radius: 12px;
-      box-shadow: 0 30px 60px -30px hsl(var(--violet) / 0.7);
+      box-shadow: 0 30px 60px -30px hsl(var(--bronze) / 0.7);
     }
     @media (min-width: 860px) { .feature__player iframe { height: 360px; } }
 
@@ -605,7 +601,7 @@
       padding: 0.5rem 0;
       transition: color 200ms ease;
     }
-    .archive__all:hover { color: hsl(var(--magenta)); }
+    .archive__all:hover { color: hsl(var(--gold)); }
 
     /* ════════════════════ 02 / ABOUT ════════════════════ */
     .about__lead {
@@ -652,11 +648,11 @@
       width: min(92vw, 620px);
       aspect-ratio: 1;
       transform: translateY(-45%);
-      background: url('assets/monogram.webp') center / contain no-repeat;
+      background: radial-gradient(circle at 40% 35%, hsl(var(--gold)), hsl(var(--bronze)) 70%);
       opacity: 0.11;
       pointer-events: none;
-      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 35%, transparent 72%);
-      mask-image: radial-gradient(circle at 50% 50%, #000 35%, transparent 72%);
+      -webkit-mask: url('assets/monogram.webp') center / contain no-repeat;
+      mask: url('assets/monogram.webp') center / contain no-repeat;
       animation: mark-breathe 9s ease-in-out infinite alternate;
     }
     @keyframes mark-breathe {
@@ -669,7 +665,7 @@
       font-weight: 600;
       font-size: clamp(1.6rem, 7vw, 3.5rem);
       letter-spacing: -0.02em;
-      background: linear-gradient(120deg, #fff, hsl(var(--magenta)));
+      background: linear-gradient(120deg, hsl(var(--fg)), hsl(var(--gold)));
       -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent; color: transparent;
       display: inline-block;
@@ -700,27 +696,27 @@
     }
     .btn:active { transform: scale(0.97); }
     .btn:hover {
-      border-color: hsl(var(--magenta) / 0.8);
-      background: hsl(var(--magenta) / 0.1);
-      color: #fff;
+      border-color: hsl(var(--gold) / 0.8);
+      background: hsl(var(--gold) / 0.08);
+      color: hsl(var(--fg));
     }
-    .btn .arr { color: hsl(var(--magenta)); }
+    .btn .arr { color: hsl(var(--gold)); }
     .btn .ico { width: 15px; height: 15px; flex-shrink: 0; }
 
     .btn--cta {
       font-weight: 500;
-      background: linear-gradient(120deg, hsl(var(--violet)), hsl(var(--magenta)));
-      color: #fff;
+      background: linear-gradient(120deg, hsl(var(--gold)), hsl(40 70% 74%));
+      color: hsl(var(--ink));
       border-color: transparent;
     }
     .btn--cta:hover {
-      background: linear-gradient(120deg, hsl(var(--violet)), hsl(var(--magenta)));
-      color: #fff;
+      background: linear-gradient(120deg, hsl(var(--gold)), hsl(40 70% 74%));
+      color: hsl(var(--ink));
       border-color: transparent;
       filter: brightness(1.08);
-      box-shadow: 0 12px 34px -12px hsl(var(--magenta) / 0.75);
+      box-shadow: 0 12px 34px -12px hsl(var(--gold) / 0.75);
     }
-    .btn--cta .arr { color: #fff; }
+    .btn--cta .arr { color: hsl(var(--ink)); }
 
     .btn--glass {
       background: hsl(var(--fg) / 0.04);
@@ -762,7 +758,7 @@
     }
     .footer__top { transition: color 200ms ease; }
     .footer__top:hover { color: hsl(var(--fg)); }
-    .footer__credit .name { color: hsl(var(--magenta)); }
+    .footer__credit .name { color: hsl(var(--gold)); }
 
     /* ════════════════════ STICKY WHATSAPP ════════════════════ */
     .wa-fab {
@@ -775,8 +771,8 @@
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      background: linear-gradient(135deg, hsl(var(--violet)), hsl(var(--magenta)));
-      color: #fff;
+      background: linear-gradient(135deg, hsl(var(--gold)), hsl(40 70% 74%));
+      color: hsl(var(--ink));
       box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
       transition: transform 220ms ease, filter 220ms ease;
     }
@@ -789,7 +785,7 @@
     /* ════════════════════ REDUCED MOTION ════════════════════ */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .aurora, .contact__mark, .eq i, .hero__scroll-line::after { animation: none; }
+      .contact__mark, .eq i, .hero__scroll-line::after { animation: none; }
       .eq i { transform: scaleY(0.6); }
       .hero__scroll { animation: none; opacity: 1; }
       .reveal { opacity: 1; transform: none; transition: none; }
@@ -805,8 +801,7 @@
 </head>
 
 <body>
-  <div class="aurora" aria-hidden="true"></div>
-  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <a class="skip-link" href="#sound">SKIP TO CONTENT</a>
 
@@ -822,7 +817,9 @@
 
   <!-- ════════ HERO ════════ -->
   <header class="hero" id="top">
-    <div class="hero__photo" aria-hidden="true"></div>
+    <div class="hero__stage" aria-hidden="true">
+      <div class="hero__photo"></div>
+    </div>
     <div class="wrap">
       <p class="hero__realname">Xavier Paulus</p>
       <h1 class="hero__title">No <em class="grad">introduction</em> needed.</h1>
@@ -873,7 +870,7 @@
         </div>
         <div class="feature__player">
           <iframe title="Chiaroscuro Vol. III on SoundCloud" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" loading="lazy"
-            src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2360619692&visual=true&color=%23d61f8f&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
+            src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2360619692&visual=true&color=%23c9a25a&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
         </div>
       </article>
 
@@ -886,7 +883,7 @@
             <a class="mix__ext" href="https://soundcloud.com/xejlpaulus/bas-birthday-set" target="_blank" rel="noopener">OPEN IN SOUNDCLOUD ↗</a>
           </div>
           <iframe title="Chiaroscuro Vol. II on SoundCloud" height="180" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" loading="lazy"
-            src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2309036747&visual=true&color=%23d61f8f&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
+            src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2309036747&visual=true&color=%23c9a25a&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
         </div>
         <a class="archive__all reveal" href="https://soundcloud.com/xejlpaulus" target="_blank" rel="noopener">ALL MIXES ON SOUNDCLOUD ↗</a>
       </div>
