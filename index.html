@@ -412,6 +412,17 @@
     }
     .reveal.in { opacity: 1; transform: none; }
 
+    /* Barokke sierlijn boven elke sectie, naar de krullen op de covers */
+    .flourish {
+      display: block;
+      width: min(340px, 76%);
+      height: auto;
+      margin: 0 auto 3.5rem;
+      color: hsl(var(--gold));
+      opacity: 0.9;
+      overflow: visible;
+    }
+
     /* ════════════════════ 01 / SOUND ════════════════════ */
     .mix {
       position: relative;
@@ -604,6 +615,23 @@
     .archive__all:hover { color: hsl(var(--gold)); }
 
     /* ════════════════════ 02 / ABOUT ════════════════════ */
+    /* De lichte sectie: zelfde opbouw, kleurvariabelen omgedraaid.
+       Harde overgang naar zwart, dat is het chiaroscuro-contrast. */
+    #about {
+      --fg:     32 20% 10%;
+      --muted:  32 10% 36%;
+      --line:   36 18% 72%;
+      --card:   40 26% 82%;
+      --gold:   36 60% 34%;
+      --bronze: 28 52% 26%;
+      background:
+        radial-gradient(85% 70% at 28% 18%, hsl(42 45% 95%), transparent 72%),
+        hsl(40 26% 85%);
+      color: hsl(var(--fg));
+      padding-top: 7rem;
+      padding-bottom: 8rem;
+    }
+    #about ::selection { background: hsl(var(--fg)); color: hsl(40 30% 92%); }
     .about__lead {
       font-family: var(--font-display);
       font-weight: 400;
@@ -803,6 +831,21 @@
 <body>
   <div class="ambient" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="flourish" viewBox="0 0 240 24">
+      <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" vector-effect="non-scaling-stroke">
+        <path d="M6 12 H86" vector-effect="non-scaling-stroke"/>
+        <path d="M234 12 H154" vector-effect="non-scaling-stroke"/>
+        <path d="M86 12 C94 12 97 5 104 5 C109 5 111 9 108.5 11 C106.5 12.5 103.5 11 104.5 9" vector-effect="non-scaling-stroke"/>
+        <path d="M86 12 C94 12 97 19 104 19 C109 19 111 15 108.5 13 C106.5 11.5 103.5 13 104.5 15" vector-effect="non-scaling-stroke"/>
+        <path d="M154 12 C146 12 143 5 136 5 C131 5 129 9 131.5 11 C133.5 12.5 136.5 11 135.5 9" vector-effect="non-scaling-stroke"/>
+        <path d="M154 12 C146 12 143 19 136 19 C131 19 129 15 131.5 13 C133.5 11.5 136.5 13 135.5 15" vector-effect="non-scaling-stroke"/>
+      </g>
+      <path d="M120 5.5 L125.5 12 L120 18.5 L114.5 12 Z" fill="currentColor"/>
+      <circle cx="6" cy="12" r="1.3" fill="currentColor"/>
+      <circle cx="234" cy="12" r="1.3" fill="currentColor"/>
+    </symbol>
+  </svg>
   <a class="skip-link" href="#sound">SKIP TO CONTENT</a>
 
   <!-- ════════ NAV ════════ -->
@@ -846,6 +889,7 @@
   <!-- ════════ 01 / SOUND ════════ -->
   <section id="sound">
     <div class="wrap">
+      <svg class="flourish" viewBox="0 0 240 24" aria-hidden="true"><use href="#flourish"/></svg>
       <div class="sec-head reveal">
         <span class="sec-head__num">I</span>
         <h2 class="sec-head__title">Sound</h2>
@@ -893,6 +937,7 @@
   <!-- ════════ 02 / ABOUT ════════ -->
   <section id="about">
     <div class="wrap">
+      <svg class="flourish" viewBox="0 0 240 24" aria-hidden="true"><use href="#flourish"/></svg>
       <div class="sec-head reveal">
         <span class="sec-head__num">II</span>
         <h2 class="sec-head__title">About</h2>
@@ -926,6 +971,7 @@
   <section id="contact">
     <div class="contact__mark" aria-hidden="true"></div>
     <div class="wrap">
+      <svg class="flourish" viewBox="0 0 240 24" aria-hidden="true"><use href="#flourish"/></svg>
       <div class="sec-head reveal">
         <span class="sec-head__num">III</span>
         <h2 class="sec-head__title">Contact</h2>
